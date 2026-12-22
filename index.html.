@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENIM — грузовая биржа Казахстана</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #19352d;
+      background: #f6f8f6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      background: white;
+      border-bottom: 1px solid #e5ebe7;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #16764f;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #19352d;
+      text-decoration: none;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 18px;
+      background: #16764f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 70px 7% 55px;
+      background: #e8f3ec;
+      text-align: center;
+    }
+
+    .tag {
+      color: #16764f;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: clamp(34px, 5vw, 55px);
+    }
+
+    .hero p {
+      color: #566c61;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .search {
+      display: flex;
+      gap: 10px;
+      max-width: 850px;
+      margin: 30px auto 0;
+      padding: 12px;
+      background: white;
+      border-radius: 14px;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    main {
+      padding: 40px 7%;
+    }
+
+    h2 {
+      font-size: 27px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid #e1e9e3;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .muted {
+      color: #718078;
+      line-height: 1.6;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #fff6df;
+      color: #745a1e;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 25px 7%;
+      background: #19352d;
+      color: white;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 16px 5%;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      nav a {
+        display: none;
+      }
+
+      .hero {
+        padding: 45px 5%;
+      }
+
+      main {
+        padding: 25px 5%;
+      }
+
+      .search {
+        flex-direction: column;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#">SENIM.</a>
+
+    <nav>
+      <a href="#loads">Грузы</a>
+      <a href="#transport">Транспорт</a>
+      <button class="button" onclick="alert('Регистрация появится на следующем этапе разработки.')">
+        Войти
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="tag">ГРУЗОВАЯ БИРЖА КАЗАХСТАНА</div>
+
+    <h1>Грузы и транспорт<br>в одном месте</h1>
+
+    <p>
+      Находите грузы, перевозчиков и новые возможности
+      для сотрудничества по всему Казахстану.
+    </p>
+
+    <div class="search">
+      <input id="from" placeholder="Откуда, например Алматы">
+      <input id="to" placeholder="Куда, например Шымкент">
+      <button class="button" onclick="searchRoute()">Найти</button>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <h2 id="loads">Поиск грузов</h2>
+
+    <div class="cards">
+      <article class="card">
+        <h3>🚚 Грузы</h3>
+        <p class="muted">
+          Размещайте информацию о грузах и ищите подходящие перевозки.
+        </p>
+      </article>
+
+      <article class="card" id="transport">
+        <h3>📍 Свободный транспорт</h3>
+        <p class="muted">
+          Находите перевозчиков по маршрутам Казахстана.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>🤝 Сотрудничество</h3>
+        <p class="muted">
+          Площадка для заказчиков, перевозчиков и экспедиторов.
+        </p>
+      </article>
+    </div>
+
+    <div class="notice">
+      <strong>Важно:</strong> это демонстрационная версия SENIM.
+      Регистрация, реальные объявления и проверка участников
+      пока не подключены. Проверяйте контрагентов перед сделкой.
+    </div>
+  </main>
+
+  <footer>
+    <strong>SENIM</strong> — грузовая биржа Казахстана.<br>
+    Доверие начинается с прозрачного сотрудничества.
+  </footer>
+
+  <script>
+    function searchRoute() {
+      const from = document.getElementById("from").value.trim();
+      const to = document.getElementById("to").value.trim();
+      const message = document.getElementById("message");
+
+      if (!from || !to) {
+        message.textContent =
+          "Укажите город отправления и город назначения.";
+        return;
+      }
+
+      message.textContent =
+        "Маршрут " + from + " — " + to +
+        ". Поиск реальных объявлений подключим позже.";
+    }
+  </script>
+</body>
+</html>
